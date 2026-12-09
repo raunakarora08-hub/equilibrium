@@ -7,11 +7,12 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // Extra pages: the presentation decks at /present and /changepay (not linked from the app)
+      // Extra pages: the presentation pages at /present, /changepay and /salons (not linked from the app)
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         present: resolve(import.meta.dirname, 'present.html'),
-        changepay: resolve(import.meta.dirname, 'changepay.html')
+        changepay: resolve(import.meta.dirname, 'changepay.html'),
+        salons: resolve(import.meta.dirname, 'salons.html')
       }
     }
   },

@@ -17,6 +17,10 @@
     {
       "source": "/changepay",
       "destination": "/changepay.html"
+    },
+    {
+      "source": "/salons",
+      "destination": "/salons.html"
     }
   ]
 }

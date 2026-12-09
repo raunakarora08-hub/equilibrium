@@ -1,0 +1,85 @@
+/* G1 salon walk — warm cream, ink navy, gold for premium. */
+:root {
+  --bg: #FBF7F1;
+  --ink: #1D1B2E;
+  --text: #3A3645;
+  --muted: #857D70;
+  --gold: #C8952E;
+  --rose: #C97B6B;
+  --border: rgba(29, 27, 46, 0.08);
+  --shadow: 0 28px 60px -30px rgba(29, 27, 46, 0.35), 0 8px 20px -12px rgba(29, 27, 46, 0.15);
+  --sans: 'Manrope', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #salons-root { width: 100%; height: 100%; overflow: hidden; background: var(--bg); font-family: var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.stage { position: relative; width: 1920px; height: 1080px; flex-shrink: 0; overflow: hidden; background: radial-gradient(1200px 700px at 85% 0%, #FFF4E2 0%, rgba(255, 244, 226, 0) 60%), var(--bg); }
+.map { position: absolute; inset: 0; }
+.map.walkers { z-index: 4; pointer-events: none; }
+
+/* Header */
+.head { position: absolute; left: 110px; top: 56px; right: 110px; animation: rise 0.9s var(--ease) both; }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); }
+.eyebrow i { width: 9px; height: 9px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+.title { font-family: var(--serif); font-size: 70px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); margin-top: 10px; }
+.title em { font-style: italic; color: var(--gold); }
+.sub { font-size: 20px; font-weight: 600; color: var(--muted); margin-top: 12px; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Walking stick figures */
+.walk .leg, .walk .arm { transform-box: view-box; }
+.leg, .arm { transform-origin: 15px 38px; }
+.arm { transform-origin: 15px 22px; }
+.walk .l1 { animation: legA 0.62s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+.walk .l2 { animation: legB 0.62s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+.walk .a1 { animation: legB 0.62s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+.walk .a2 { animation: legA 0.62s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+.walk { animation: bob 0.31s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+@keyframes legA { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes legB { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.idle .a2 { animation: wave 0.9s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(0deg); } to { transform: rotate(-70deg); } }
+.flag path { transform-box: fill-box; transform-origin: left center; animation: flutter 0.5s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: skewY(-6deg); } to { transform: skewY(6deg); } }
+
+/* Pins + trees */
+.pin-lit { animation: pinPop 0.45s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes pinPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.pin-ring { transform-box: fill-box; transform-origin: center; animation: ring 1.2s ease-out infinite; }
+@keyframes ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
+.tree { transform-box: fill-box; transform-origin: bottom center; animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+/* Featured salon card + the tag it leaves behind */
+.info-card { position: absolute; padding: 20px 22px; border-radius: 22px; background: #FFFFFF; border: 1px solid var(--border); box-shadow: var(--shadow); animation: cardPop 0.5s var(--ease) both; z-index: 5; }
+@keyframes cardPop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+.tier-badge { display: inline-flex; white-space: nowrap; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
+.hi-end { display: inline-flex; white-space: nowrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+.card-name { font-family: var(--serif); font-size: 27px; font-weight: 600; color: var(--ink); margin-top: 12px; line-height: 1.1; }
+.card-meta { font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.card-hero { display: flex; gap: 8px; font-size: 16px; font-weight: 600; color: var(--text); margin-top: 10px; line-height: 1.35; }
+.mini-tag { position: absolute; transform: translateX(-50%); padding: 6px 13px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 8px 18px -10px rgba(29, 27, 46, 0.35); font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; animation: cardPop 0.4s var(--ease) both; z-index: 3; }
+
+/* Side panel */
+.panel { position: absolute; left: 1540px; width: 320px; padding: 20px 22px; border-radius: 22px; background: #FFFFFF; border: 1px solid var(--border); box-shadow: var(--shadow); animation: rise 0.9s var(--ease) both; }
+.panel-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); }
+.panel-text { font-size: 18px; font-weight: 600; line-height: 1.45; color: var(--text); margin-top: 10px; }
+.panel-text b { color: var(--ink); }
+.big { font-family: var(--serif); font-size: 52px; font-weight: 600; color: var(--ink); line-height: 1; margin-top: 10px; }
+.big span { font-family: var(--sans); font-size: 18px; font-weight: 700; color: var(--muted); }
+.tier-bar { display: flex; gap: 4px; height: 14px; margin-top: 16px; }
+.tier-bar span { border-radius: 6px; }
+.tier-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--text); }
+.tier-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.visited { position: absolute; left: 1540px; top: 850px; width: 320px; padding: 14px 22px; border-radius: 16px; background: var(--ink); color: #FFFFFF; font-size: 17px; font-weight: 700; }
+.visited b { font-family: var(--serif); font-size: 26px; color: #E8C27A; margin: 0 2px 0 6px; }
+
+/* Disclaimer + paused hint */
+.disclaimer { position: absolute; left: 110px; right: 60px; bottom: 34px; display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; border-radius: 14px; background: rgba(29, 27, 46, 0.045); font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+.disclaimer b { color: var(--ink); }
+.paused { position: absolute; right: 60px; top: 60px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 15px; font-weight: 700; }
